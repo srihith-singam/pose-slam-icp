@@ -1,0 +1,101 @@
+P6 WEBOTS READY | course=block (one city block, a 143 m lap, 180 scans) | student code: /Users/srihithsingam/Downloads/p6_student/main.py | recording: /Users/srihithsingam/Downloads/p6_student/webots/recordings/webots_loop.npz (not recorded yet) | mode=DRIVE
+Webots will call your main.py: icp and construct_graph_and_initial_estimates.
+Steps: D drive -> I/X icp -> S slam -> G truth + O top view to compare -> C closure. HUD bar: [x] done, [*] running, [>] next. Toggles: G truth  O top  L before  V clean  M map  R reset
+[DRIVER] pressing D
+P6 RUN START | mode=DRIVE scans=180 speed=8.0 m/s -> /Users/srihithsingam/Downloads/p6_student/webots/recordings/webots_loop.npz
+[DRIVE] scan 1/180 | t=0.0s | lidar at x=0.0 y=-15.0 yaw=0deg | 32366 points
+[DRIVE] scan 11/180 | t=1.0s | lidar at x=8.0 y=-15.0 yaw=0deg | 27995 points
+[DRIVE] scan 21/180 | t=2.0s | lidar at x=16.0 y=-15.0 yaw=6deg | 22837 points
+[DRIVE] scan 31/180 | t=3.0s | lidar at x=22.8 y=-11.2 yaw=52deg | 22290 points
+[DRIVE] scan 41/180 | t=4.0s | lidar at x=25.0 y=-3.7 yaw=90deg | 24791 points
+[DRIVE] scan 51/180 | t=5.0s | lidar at x=25.0 y=4.3 yaw=90deg | 21610 points
+[DRIVE] scan 61/180 | t=6.0s | lidar at x=22.5 y=11.7 yaw=132deg | 20507 points
+[DRIVE] scan 71/180 | t=7.0s | lidar at x=15.4 y=15.0 yaw=178deg | 22716 points
+[DRIVE] scan 81/180 | t=8.0s | lidar at x=7.4 y=15.0 yaw=-180deg | 27846 points
+[DRIVE] scan 91/180 | t=9.0s | lidar at x=-0.6 y=15.0 yaw=-180deg | 32485 points
+[DRIVE] scan 101/180 | t=10.0s | lidar at x=-8.6 y=15.0 yaw=-180deg | 31595 points
+[DRIVE] scan 111/180 | t=11.0s | lidar at x=-16.6 y=14.9 yaw=-171deg | 26005 points
+[DRIVE] scan 121/180 | t=12.0s | lidar at x=-23.2 y=10.7 yaw=-125deg | 23422 points
+[DRIVE] scan 131/180 | t=13.0s | lidar at x=-25.0 y=3.1 yaw=-90deg | 25120 points
+[DRIVE] scan 141/180 | t=14.0s | lidar at x=-25.0 y=-4.9 yaw=-90deg | 27144 points
+[DRIVE] scan 151/180 | t=15.0s | lidar at x=-22.1 y=-12.1 yaw=-45deg | 23643 points
+[DRIVE] scan 161/180 | t=16.0s | lidar at x=-14.8 y=-15.0 yaw=0deg | 27060 points
+[DRIVE] scan 171/180 | t=17.0s | lidar at x=-6.8 y=-15.0 yaw=0deg | 31824 points
+[DRIVE] scan 180/180 | t=17.9s | lidar at x=0.4 y=-15.0 yaw=0deg | 32443 points
+DRIVE DONE course=block scans=180 loop_gap=0.37m saved=/Users/srihithsingam/Downloads/p6_student/webots/recordings/webots_loop.npz
+Run complete. Next: press I (your icp on a pair of the scans you just recorded). Recorded 180 scans, loop gap 0.37 m.
+[DRIVER] screenshot /private/tmp/claude-501/-Users-srihithsingam/37e6ed78-9a9c-4010-b442-cd6d62f9c850/scratchpad/webots_shots/1_drive.jpg
+[DRIVER] pressing I
+P6 RUN START | mode=ICP pair=(10,11) init=identity points=27995/27743
+Clean view on (V toggles): scenery and cars hidden, only points and frusta.
+ICP RESULT pair=(10,11) init=identity iterations=8 time=0.26s | estimated motion dx=0.797 dy=0.006 dyaw=0.00deg | true motion dx=0.800 dy=0.000 dyaw=0.00deg | error 0.010m 0.00deg
+Run complete. Next: I again (demo pair 2 of 3), X (this pair with a bad initial guess), then S (your pose graph on the whole lap).
+[DRIVER] screenshot /private/tmp/claude-501/-Users-srihithsingam/37e6ed78-9a9c-4010-b442-cd6d62f9c850/scratchpad/webots_shots/2_icp_10_11.jpg
+[DRIVER] pressing I
+P6 RUN START | mode=ICP pair=(28,29) init=identity points=21805/21984
+ICP RESULT pair=(28,29) init=identity iterations=9 time=0.18s | estimated motion dx=0.779 dy=0.005 dyaw=4.46deg | true motion dx=0.799 dy=0.032 dyaw=4.58deg | error 0.034m 0.12deg
+Run complete. Next: I again (demo pair 3 of 3), X (this pair with a bad initial guess), then S (your pose graph on the whole lap).
+[DRIVER] screenshot /private/tmp/claude-501/-Users-srihithsingam/37e6ed78-9a9c-4010-b442-cd6d62f9c850/scratchpad/webots_shots/3_icp_28_29.jpg
+[DRIVER] pressing I
+P6 RUN START | mode=ICP pair=(80,90) init=identity points=27846/32485
+ICP RESULT pair=(80,90) init=identity iterations=25 time=0.90s | estimated motion dx=1.665 dy=-0.060 dyaw=2.29deg | true motion dx=8.000 dy=-0.000 dyaw=0.00deg | error 6.368m 2.29deg
+Run complete. Next: X (this pair with a bad initial guess), then S (your pose graph on the whole lap).
+[DRIVER] screenshot /private/tmp/claude-501/-Users-srihithsingam/37e6ed78-9a9c-4010-b442-cd6d62f9c850/scratchpad/webots_shots/4_icp_80_90.jpg
+[DRIVER] pressing X
+P6 RUN START | mode=ICP pair=(80,90) init=poisoned(2.0m,1.0m,25deg) points=27846/32485
+ICP RESULT pair=(80,90) init=poisoned(2.0m,1.0m,25deg) iterations=25 time=0.97s | estimated motion dx=6.930 dy=0.108 dyaw=3.61deg | true motion dx=8.000 dy=-0.000 dyaw=0.00deg | error 1.092m 3.61deg
+Run complete. Next: S (your pose graph on the whole lap). I / X repeat the ICP demo.
+[DRIVER] screenshot /private/tmp/claude-501/-Users-srihithsingam/37e6ed78-9a9c-4010-b442-cd6d62f9c850/scratchpad/webots_shots/5_icp_poisoned.jpg
+[DRIVER] pressing S
+P6 RUN START | mode=SLAM scans=180 | running your construct_graph_and_initial_estimates() (this takes a while; the HUD shows the elapsed time)
+SLAM DONE scans=180 time=6s | final drift 1.24m 1.1deg | ATE rmse 0.92m max 1.33m | loop gap est 1.06m vs true 0.37m
+[SLAM] factors=180 | initial estimates (your ICP chain): final drift 1.24m, ATE rmse 0.92m | Gauss-Newton: 1 iteration(s), poses moved at most 0.00 m
+[POSES]   k   est x     est y   | true x    true y  | error
+[POSES]   0    -0.00   -15.00  |     0.00   -15.00 | 0.00m
+[POSES]  20    15.97   -15.02  |    16.00   -14.95 | 0.14m
+[POSES]  40    24.86    -3.73  |    25.00    -3.71 | 0.20m
+[POSES]  60    21.90    11.71  |    22.46    11.66 | 0.57m
+[POSES]  80     6.73    14.92  |     7.42    15.00 | 0.69m
+[POSES] 100    -9.51    14.55  |    -8.58    15.00 | 1.08m
+[POSES] 120   -24.16    10.37  |   -23.18    10.75 | 1.28m
+[POSES] 140   -25.83    -5.42  |   -25.00    -4.88 | 1.21m
+[POSES] 160   -15.74   -15.64  |   -14.83   -15.00 | 1.31m
+[POSES] 179    -0.39   -15.85  |     0.37   -15.00 | 1.24m
+Building your initial estimates pose by pose; then Gauss-Newton runs iteration by iteration.
+Trajectory before the optimization shown (dim orange frusta); L hides it.
+[SLAM] Gauss-Newton iteration 1/1: graph error 2.42e-18 -> 1.19e-19, poses moved at most 0.00 m
+Trajectory before the optimization hidden.
+A chain of odometry factors is already consistent: Gauss-Newton has nothing to trade off, so the optimized poses are your initial estimates. Press G and O to compare them with the truth.
+Run complete. Next: press G (green = truth + its map) and O (top view): doubled buildings = your drift. Then C closes the loop.
+[DRIVER] screenshot /private/tmp/claude-501/-Users-srihithsingam/37e6ed78-9a9c-4010-b442-cd6d62f9c850/scratchpad/webots_shots/6_slam_chase.jpg
+[DRIVER] pressing G
+Ground-truth trajectory shown (green frusta) with the true map (dim green points); G hides them.
+[DRIVER] pressing O
+Top view on (O toggles): orthographic, north up, scroll to zoom.
+[DRIVER] screenshot /private/tmp/claude-501/-Users-srihithsingam/37e6ed78-9a9c-4010-b442-cd6d62f9c850/scratchpad/webots_shots/7_slam_truth_top.jpg
+[DRIVER] pressing C
+P6 RUN START | mode=CLOSE | your icp() between scan 179 and scan 0, one BetweenFactor, re-optimize
+[CLOSE] loop-closure icp: 8 iterations, 0.2s | factors=181 | Gauss-Newton: 2 iteration(s)
+CLOSE DONE | loop-closure ICP error 0.013m 0.02deg | final drift before 1.24m after 0.02m | ATE rmse before 0.92m after 0.58m
+[POSES]   k   est x     est y   | true x    true y  | error
+[POSES]   0     0.00   -15.00  |     0.00   -15.00 | 0.00m
+[POSES]  20    16.02   -14.91  |    16.00   -14.95 | 0.11m
+[POSES]  40    24.93    -3.51  |    25.00    -3.71 | 0.25m
+[POSES]  60    21.94    12.01  |    22.46    11.66 | 0.62m
+[POSES]  80     6.81    15.21  |     7.42    15.00 | 0.64m
+[POSES] 100    -9.37    14.79  |    -8.58    15.00 | 0.87m
+[POSES] 120   -23.93    10.54  |   -23.18    10.75 | 0.97m
+[POSES] 140   -25.34    -5.17  |   -25.00    -4.88 | 0.54m
+[POSES] 160   -15.05   -15.15  |   -14.83   -15.00 | 0.30m
+[POSES] 179     0.35   -15.00  |     0.37   -15.00 | 0.02m
+Trajectory before the optimization shown (dim orange frusta); L hides it.
+[CLOSE] Gauss-Newton iteration 1/2: graph error 4.27e+08 -> 2.22e+06, poses moved at most 1.23 m
+[CLOSE] Gauss-Newton iteration 2/2: graph error 2.22e+06 -> 2.22e+06, poses moved at most 0.00 m
+The closure pulled the loop shut: magenta = closed loop, dim orange = the open loop it started from (L hides it). G shows the truth, O the top view.
+Run complete. Done: magenta = closed loop, dim orange = the open loop it started from (L hides it). G adds the truth, O the top view.
+[DRIVER] screenshot /private/tmp/claude-501/-Users-srihithsingam/37e6ed78-9a9c-4010-b442-cd6d62f9c850/scratchpad/webots_shots/8_close_top_truth.jpg
+[DRIVER] pressing G
+Ground-truth trajectory hidden.
+[DRIVER] screenshot /private/tmp/claude-501/-Users-srihithsingam/37e6ed78-9a9c-4010-b442-cd6d62f9c850/scratchpad/webots_shots/9_close_top.jpg
+[DRIVER] ALL DONE
+[DRIVER] ALL DONE
